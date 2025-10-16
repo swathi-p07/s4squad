@@ -1,0 +1,410 @@
+
+<!DOCTYPE html>
+<html lang="en" class="h-full">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CBIT studio | Pre-Production Dashboard</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/feather-icons"></script>
+    <script src="https://cdn.jsdelivr.net/npm/feather-icons/dist/feather.min.js"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: {
+                            500: '#6C63FF',
+                            600: '#5A52D9',
+                        },
+                        secondary: {
+                            500: '#FF6584',
+                            600: '#E55070',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        .sidebar-item:hover .sidebar-icon {
+            transform: translateX(3px);
+        }
+        .file-card:hover {
+            transform: translateY(-2px);
+        }
+        .scene-card:hover .scene-overlay {
+            opacity: 1;
+        }
+        .editor-tooltip {
+            opacity: 0;
+            transition: all 0.2s ease;
+        }
+        .editor-button:hover .editor-tooltip {
+            opacity: 1;
+        }
+    </style>
+</head>
+<body class="bg-gray-50 h-full flex flex-col">
+    <!-- Top Navigation -->
+    <header class="bg-white shadow-sm py-3 px-6 flex items-center justify-between">
+        <div class="flex items-center space-x-4">
+            <button id="sidebarToggle" class="md:hidden text-gray-500">
+                <i data-feather="menu"></i>
+            </button>
+            <h1 class="text-xl font-bold bg-gradient-to-r from-primary-500 to-secondary-500 bg-clip-text text-transparent">CBIT studio</h1>
+        </div>
+        <div class="flex items-center space-x-4">
+            <div class="relative hidden md:block">
+                <input type="text" placeholder="Search projects..." class="pl-10 pr-4 py-2 rounded-full border border-gray-200 focus:outline-none focus:ring-2 focus:ring-primary-500 focus:border-transparent text-sm w-64">
+                <i data-feather="search" class="absolute left-3 top-2.5 text-gray-400"></i>
+            </div>
+            <button class="p-2 rounded-full hover:bg-gray-100 relative">
+                <i data-feather="bell"></i>
+                <span class="absolute top-0 right-0 h-2 w-2 rounded-full bg-secondary-500"></span>
+            </button>
+            <div class="flex items-center space-x-2">
+                <div class="h-8 w-8 rounded-full bg-primary-500 flex items-center justify-center text-white font-medium">SW</div>
+                <span class="hidden md:inline text-sm font-medium">Swathi</span>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <div class="flex flex-1 overflow-hidden">
+        <!-- Sidebar -->
+        <aside id="sidebar" class="bg-white shadow-sm w-64 p-4 hidden md:block transform transition-all duration-300 ease-in-out">
+            <nav>
+                <ul class="space-y-1">
+                    <li>
+                        <a href="#" class="flex items-center space-x-3 px-4 py-2 rounded-lg bg-primary-50 text-primary-600 font-medium">
+                            <i data-feather="home" class="sidebar-icon transition-transform"></i>
+                            <span>Dashboard</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#research" class="flex items-center space-x-3 px-4 py-2 rounded-lg hover:bg-gray-50 text-gray-700 sidebar-item">
+                            <i data-feather="book" class="sidebar-icon transition-transform"></i>
+                            <span>Research</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#transcripts" class="flex items-center space-x-3 px-4 py-2 rounded-lg hover:bg-gray-50 text-gray-700 sidebar-item">
+                            <i data-feather="mic" class="sidebar-icon transition-transform"></i>
+                            <span>Transcripts</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#scripts" class="flex items-center space-x-3 px-4 py-2 rounded-lg hover:bg-gray-50 text-gray-700 sidebar-item">
+                            <i data-feather="edit-3" class="sidebar-icon transition-transform"></i>
+                            <span>Scripts</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#storyboards" class="flex items-center space-x-3 px-4 py-2 rounded-lg hover:bg-gray-50 text-gray-700 sidebar-item">
+                            <i data-feather="image" class="sidebar-icon transition-transform"></i>
+                            <span>Storyboards</span>
+                        </a>
+                    </li>
+                    <li class="pt-8">
+                        <div class="px-4 py-3 bg-gray-50 rounded-lg">
+                            <div class="text-xs font-medium text-gray-500 mb-1">Project Progress</div>
+                            <div class="h-2 w-full bg-gray-200 rounded-full overflow-hidden">
+                                <div class="h-full bg-primary-500 rounded-full" style="width: 65%"></div>
+                            </div>
+                            <div class="text-xs text-gray-500 mt-1">65% complete</div>
+                        </div>
+                    </li>
+                </ul>
+            </nav>
+        </aside>
+
+        <!-- Main Content Area -->
+        <main class="flex-1 overflow-y-auto p-6 bg-gray-50">
+            <div class="max-w-7xl mx-auto">
+                <div class="flex justify-between items-center mb-6">
+                    <h2 class="text-2xl font-bold text-gray-800">Dashboard</h2>
+                    <button class="bg-primary-500 hover:bg-primary-600 text-white px-4 py-2 rounded-lg flex items-center space-x-2 shadow-sm transition-colors">
+                        <i data-feather="plus" class="w-4 h-4"></i>
+                        <span>New Project</span>
+                    </button>
+                </div>
+
+                <!-- Research Section -->
+                <section id="research" class="mb-12">
+                    <div class="flex justify-between items-center mb-4">
+                        <h3 class="text-lg font-semibold text-gray-700 flex items-center space-x-2">
+                            <i data-feather="book" class="text-primary-500"></i>
+                            <span>Research Materials</span>
+                        </h3>
+                        <div class="flex space-x-2">
+                            <select class="border border-gray-200 rounded-lg px-3 py-1 text-sm focus:outline-none focus:ring-1 focus:ring-primary-500">
+                                <option>All Files</option>
+                                <option>PDFs</option>
+                                <option>Notes</option>
+                                <option>Links</option>
+                            </select>
+                            <button class="bg-white hover:bg-gray-50 border border-gray-200 rounded-lg px-3 py-1 text-sm flex items-center space-x-1">
+                                <i data-feather="upload" class="w-4 h-4"></i>
+                                <span>Upload</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+                        <div class="file-card bg-white rounded-xl shadow-sm border border-gray-100 p-4 transition-transform">
+                            <div class="flex items-start">
+                                <div class="p-2 rounded-lg bg-blue-50 text-blue-500 mr-3">
+                                    <i data-feather="file-text"></i>
+                                </div>
+                                <div class="flex-1">
+                                    <h4 class="font-medium text-gray-800 mb-1">Character Profiles.pdf</h4>
+                                    <p class="text-xs text-gray-500 mb-2">Uploaded 2 days ago</p>
+                                    <div class="flex space-x-2">
+                                        <span class="text-xs px-2 py-0.5 bg-blue-50 text-blue-600 rounded-full">Character</span>
+                                        <span class="text-xs px-2 py-0.5 bg-green-50 text-green-600 rounded-full">Research</span>
+                                    </div>
+                                </div>
+                                <button class="text-gray-400 hover:text-gray-600">
+                                    <i data-feather="more-vertical"></i>
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="file-card bg-white rounded-xl shadow-sm border border-gray-100 p-4 transition-transform">
+                            <div class="flex items-start">
+                                <div class="p-2 rounded-lg bg-purple-50 text-purple-500 mr-3">
+                                    <i data-feather="link"></i>
+                                </div>
+                                <div class="flex-1">
+                                    <h4 class="font-medium text-gray-800 mb-1">Location References</h4>
+                                    <p class="text-xs text-gray-500 mb-2">Added yesterday</p>
+                                    <div class="flex space-x-2">
+                                        <span class="text-xs px-2 py-0.5 bg-purple-50 text-purple-600 rounded-full">Links</span>
+                                        <span class="text-xs px-2 py-0.5 bg-yellow-50 text-yellow-600 rounded-full">Locations</span>
+                                    </div>
+                                </div>
+                                <button class="text-gray-400 hover:text-gray-600">
+                                    <i data-feather="more-vertical"></i>
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="file-card bg-white rounded-xl shadow-sm border border-gray-100 p-4 transition-transform">
+                            <div class="flex items-start">
+                                <div class="p-2 rounded-lg bg-green-50 text-green-500 mr-3">
+                                    <i data-feather="file-text"></i>
+                                </div>
+                                <div class="flex-1">
+                                    <h4 class="font-medium text-gray-800 mb-1">Interview Notes</h4>
+                                    <p class="text-xs text-gray-500 mb-2">Updated 5 hours ago</p>
+                                    <div class="flex space-x-2">
+                                        <span class="text-xs px-2 py-0.5 bg-green-50 text-green-600 rounded-full">Notes</span>
+                                        <span class="text-xs px-2 py-0.5 bg-red-50 text-red-600 rounded-full">Important</span>
+                                    </div>
+                                </div>
+                                <button class="text-gray-400 hover:text-gray-600">
+                                    <i data-feather="more-vertical"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Transcripts Section -->
+                <section id="transcripts" class="mb-12">
+                    <div class="flex justify-between items-center mb-4">
+                        <h3 class="text-lg font-semibold text-gray-700 flex items-center space-x-2">
+                            <i data-feather="mic" class="text-primary-500"></i>
+                            <span>Transcripts</span>
+                        </h3>
+                        <button class="bg-white hover:bg-gray-50 border border-gray-200 rounded-lg px-3 py-1 text-sm flex items-center space-x-1">
+                            <i data-feather="upload" class="w-4 h-4"></i>
+                            <span>Upload Audio</span>
+                        </button>
+                    </div>
+
+                    <div class="bg-white rounded-xl shadow-sm border border-gray-100 overflow-hidden">
+                        <div class="border-b border-gray-100 p-4 flex items-center justify-between">
+                            <div>
+                                <h4 class="font-medium">Main Interview - 05/15/2025</h4>
+                                <p class="text-sm text-gray-500">45 minutes • 87% accuracy</p>
+                            </div>
+                            <div class="flex space-x-2">
+                                <button class="p-2 rounded-lg hover:bg-gray-50 text-gray-600">
+                                    <i data-feather="edit-2" class="w-4 h-4"></i>
+                                </button>
+                                <button class="p-2 rounded-lg hover:bg-gray-50 text-gray-600">
+                                    <i data-feather="download" class="w-4 h-4"></i>
+                                </button>
+                            </div>
+                        </div>
+                        <div class="p-4 h-64 overflow-y-auto">
+                            <div class="space-y-4">
+                                <div class="flex">
+                                    <div class="bg-gray-100 rounded-lg px-3 py-2 text-sm mr-3">00:02:15</div>
+                                    <div class="flex-1">
+                                        <p>So when we first started this project, we knew it would be challenging, but we didn't anticipate the level of complexity involved.</p>
+                                    </div>
+                                </div>
+                                <div class="flex">
+                                    <div class="bg-gray-100 rounded-lg px-3 py-2 text-sm mr-3">00:03:42</div>
+                                    <div class="flex-1">
+                                        <p>The location was perfect - the natural lighting created this ethereal quality that we wanted to capture.</p>
+                                    </div>
+                                </div>
+                                <div class="flex">
+                                    <div class="bg-gray-100 rounded-lg px-3 py-2 text-sm mr-3">00:05:18</div>
+                                    <div class="flex-1">
+                                        <p>Our main character's backstory is crucial to understanding her motivations in the third act.</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Scripts Section -->
+                <section id="scripts" class="mb-12">
+                    <div class="flex justify-between items-center mb-4">
+                        <h3 class="text-lg font-semibold text-gray-700 flex items-center space-x-2">
+                            <i data-feather="edit-3" class="text-primary-500"></i>
+                            <span>Script Editor</span>
+                        </h3>
+                        <div class="flex space-x-2">
+                            <button class="bg-white hover:bg-gray-50 border border-gray-200 rounded-lg px-3 py-1 text-sm flex items-center space-x-1">
+                                <i data-feather="save" class="w-4 h-4"></i>
+                                <span>Save Draft</span>
+                            </button>
+                            <button class="bg-primary-500 hover:bg-primary-600 text-white px-3 py-1 rounded-lg flex items-center space-x-1 shadow-sm transition-colors text-sm">
+                                <i data-feather="zap" class="w-4 h-4"></i>
+                                <span>AI Suggest</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="bg-white rounded-xl shadow-sm border border-gray-100 overflow-hidden">
+                        <div class="border-b border-gray-100 p-3 flex items-center space-x-2 overflow-x-auto">
+                            <button class="editor-button px-3 py-1 rounded-lg hover:bg-gray-50 relative">
+                                <i data-feather="type" class="w-4 h-4"></i>
+                                <span class="editor-tooltip absolute bottom-full left-1/2 transform -translate-x-1/2 mb-2 px-2 py-1 bg-gray-800 text-white text-xs rounded whitespace-nowrap">Format</span>
+                            </button>
+                            <button class="editor-button px-3 py-1 rounded-lg hover:bg-gray-50 relative">
+                                <i data-feather="bold" class="w-4 h-4"></i>
+                                <span class="editor-tooltip absolute bottom-full left-1/2 transform -translate-x-1/2 mb-2 px-2 py-1 bg-gray-800 text-white text-xs rounded whitespace-nowrap">Bold</span>
+                            </button>
+                            <button class="editor-button px-3 py-1 rounded-lg hover:bg-gray-50 relative">
+                                <i data-feather="italic" class="w-4 h-4"></i>
+                                <span class="editor-tooltip absolute bottom-full left-1/2 transform -translate-x-1/2 mb-2 px-2 py-1 bg-gray-800 text-white text-xs rounded whitespace-nowrap">Italic</span>
+                            </button>
+                            <div class="border-l border-gray-200 h-6 mx-1"></div>
+                            <button class="editor-button px-3 py-1 rounded-lg hover:bg-gray-50 relative">
+                                <i data-feather="align-left" class="w-4 h-4"></i>
+                                <span class="editor-tooltip absolute bottom-full left-1/2 transform -translate-x-1/2 mb-2 px-2 py-1 bg-gray-800 text-white text-xs rounded whitespace-nowrap">Align Left</span>
+                            </button>
+                            <button class="editor-button px-3 py-1 rounded-lg hover:bg-gray-50 relative">
+                                <i data-feather="align-center" class="w-4 h-4"></i>
+                                <span class="editor-tooltip absolute bottom-full left-1/2 transform -translate-x-1/2 mb-2 px-2 py-1 bg-gray-800 text-white text-xs rounded whitespace-nowrap">Center</span>
+                            </button>
+                            <button class="editor-button px-3 py-1 rounded-lg hover:bg-gray-50 relative">
+                                <i data-feather="align-right" class="w-4 h-4"></i>
+                                <span class="editor-tooltip absolute bottom-full left-1/2 transform -translate-x-1/2 mb-2 px-2 py-1 bg-gray-800 text-white text-xs rounded whitespace-nowrap">Align Right</span>
+                            </button>
+                        </div>
+                        <div class="p-4">
+                            <textarea class="w-full h-64 focus:outline-none resize-none" placeholder="Start writing your script here..."></textarea>
+                        </div>
+                        <div class="border-t border-gray-100 p-3 flex justify-end">
+                            <button class="bg-white hover:bg-gray-50 border border-gray-200 rounded-lg px-4 py-2 flex items-center space-x-2 text-sm">
+                                <i data-feather="download" class="w-4 h-4"></i>
+                                <span>Export PDF</span>
+                            </button>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Storyboards Section -->
+                <section id="storyboards">
+                    <div class="flex justify-between items-center mb-4">
+                        <h3 class="text-lg font-semibold text-gray-700 flex items-center space-x-2">
+                            <i data-feather="image" class="text-primary-500"></i>
+                            <span>Storyboard</span>
+                        </h3>
+                        <button class="bg-primary-500 hover:bg-primary-600 text-white px-3 py-1 rounded-lg flex items-center space-x-1 shadow-sm transition-colors text-sm">
+                            <i data-feather="plus" class="w-4 h-4"></i>
+                            <span>Add Scene</span>
+                        </button>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+                        <div class="scene-card relative rounded-xl shadow-sm border border-gray-100 overflow-hidden transition-transform">
+                            <img src="http://static.photos/film/640x360/1" alt="Scene 1" class="w-full h-48 object-cover">
+                            <div class="scene-overlay absolute inset-0 bg-black bg-opacity-30 opacity-0 transition-opacity flex items-center justify-center">
+                                <button class="bg-white rounded-full p-2 shadow-md">
+                                    <i data-feather="edit" class="w-4 h-4"></i>
+                                </button>
+                            </div>
+                            <div class="p-3 bg-white">
+                                <h4 class="font-medium text-gray-800 mb-1">Opening Scene</h4>
+                                <p class="text-sm text-gray-600 truncate">Establishing shot of the city skyline at dawn...</p>
+                            </div>
+                        </div>
+
+                        <div class="scene-card relative rounded-xl shadow-sm border border-gray-100 overflow-hidden transition-transform">
+                            <img src="http://static.photos/film/640x360/2" alt="Scene 2" class="w-full h-48 object-cover">
+                            <div class="scene-overlay absolute inset-0 bg-black bg-opacity-30 opacity-0 transition-opacity flex items-center justify-center">
+                                <button class="bg-white rounded-full p-2 shadow-md">
+                                    <i data-feather="edit" class="w-4 h-4"></i>
+                                </button>
+                            </div>
+                            <div class="p-3 bg-white">
+                                <h4 class="font-medium text-gray-800 mb-1">Coffee Shop</h4>
+                                <p class="text-sm text-gray-600 truncate">Main character meets the mysterious informant...</p>
+                            </div>
+                        </div>
+
+                        <div class="scene-card relative rounded-xl shadow-sm border border-gray-100 overflow-hidden transition-transform">
+                            <img src="http://static.photos/film/640x360/3" alt="Scene 3" class="w-full h-48 object-cover">
+                            <div class="scene-overlay absolute inset-0 bg-black bg-opacity-30 opacity-0 transition-opacity flex items-center justify-center">
+                                <button class="bg-white rounded-full p-2 shadow-md">
+                                    <i data-feather="edit" class="w-4 h-4"></i>
+                                </button>
+                            </div>
+                            <div class="p-3 bg-white">
+                                <h4 class="font-medium text-gray-800 mb-1">Chase Sequence</h4>
+                                <p class="text-sm text-gray-600 truncate">High-speed pursuit through narrow alleyways...</p>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+            </div>
+        </main>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-gradient-to-r from-primary-50 to-secondary-50 py-4 px-6 text-center text-sm text-gray-600">
+        <p>Created by Swathi and Group © 2025</p>
+    </footer>
+
+    <!-- Floating Button -->
+    <button class="fixed bottom-6 right-6 bg-primary-500 hover:bg-primary-600 text-white rounded-full p-4 shadow-lg transition-transform hover:scale-105">
+        <i data-feather="plus" class="w-6 h-6"></i>
+    </button>
+
+    <script>
+        // Toggle mobile sidebar
+        document.getElementById('sidebarToggle').addEventListener('click', function() {
+            const sidebar = document.getElementById('sidebar');
+            sidebar.classList.toggle('hidden');
+            sidebar.classList.toggle('block');
+        });
+
+        // Initialize feather icons
+        feather.replace();
+    </script>
+</body>
+</html>
